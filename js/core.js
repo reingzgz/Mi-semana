@@ -97,7 +97,7 @@ const RULES='Calentamiento de 5 min · Descanso 2 min en los 2 primeros ejercici
 
 // ---------- estado ----------
 const SCHEMA=2;          // v1: localStorage (Fase 1) · v2: IndexedDB (Fase 2), misma forma de datos
-const APP_VERSION='2.2.0';
+const APP_VERSION='2.3.0';
 let S=null;
 function defaultState(){
   return{
@@ -113,7 +113,8 @@ function defaultState(){
         studyTargets:[{from:'',to:'2026-12-20',h:12},{from:'2026-12-21',to:'2026-12-31',h:15},{from:'2027-01-01',to:'2027-01-10',h:20}],
         examDate:'2027-01-11',studyStart:TODAY},
       training:{programStart:weekStart(TODAY),deloadEvery:6,alignExam:true,adaptWeeks:2},
-      lastBackup:null,backupReminder:true,measureFreq:'semanal',measureDay:6
+      lastBackup:null,backupReminder:true,measureFreq:'semanal',measureDay:6,
+      daily:{pickupLabel:'Ir a buscar a mi novia',pickupStart:'19:30',pickupEnd:'20:30',eatOnArrival:true}
     },
     routine:JSON.parse(JSON.stringify(ROUTINE)),
     exState:{},weeks:{},blocks:[],daily:{},workouts:[],metrics:[],books:[],drafts:{},imports:[]

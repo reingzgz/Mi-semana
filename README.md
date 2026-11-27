@@ -3,6 +3,8 @@
 App personal de planificación (plan frente a real, objetivos, entreno, medidas y balance semanal).
 Es una PWA: se instala en el móvil desde el navegador y funciona sin conexión.
 
+**Uso diario:** en *Hoy*, pulsa **Ajustar mi día**: dime a qué hora te acostaste y te levantaste, cómo estás, a qué hora llegas a casa y si vas a buscar a tu novia. La app recoloca el resto del día (ejercicio, estudio, casa, lectura) y te dice qué toca en cada momento.
+
 ## Publicarla en GitHub Pages (desde el ordenador, sin instalar nada)
 
 1. Entra en <https://github.com> con tu cuenta.
@@ -45,7 +47,7 @@ Es una PWA: se instala en el móvil desde el navegador y funciona sin conexión.
 ## Actualizar la app más adelante
 
 1. Sube los archivos modificados al repositorio igual que antes (*Add file → Upload files*): los de mismo nombre se sustituyen.
-2. Cambia siempre el número de versión en `sw.js` (`const VERSION='mi-semana-v2.2.0'` → `v2.2.1`, etc.).
+2. Cambia siempre el número de versión en `sw.js` (`const VERSION='mi-semana-v2.3.0'` → `v2.3.1`, etc.).
 3. En el móvil aparecerá «Nueva versión disponible · Actualizar». Tus datos se conservan.
 
 ## Estructura
@@ -54,6 +56,6 @@ Es una PWA: se instala en el móvil desde el navegador y funciona sin conexión.
 index.html  manifest.json  sw.js
 css/styles.css
 js/store.js (IndexedDB) · core.js · planner.js · training.js · balance.js · demo.js
-   ui.js · views.js · import.js · sheets.js · actions.js · guide.js · pwa.js · main.js
+   ui.js · views.js · import.js · sheets.js · actions.js · guide.js · daily.js · pwa.js · main.js
 icons/
 ```

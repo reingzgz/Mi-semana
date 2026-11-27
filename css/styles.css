@@ -302,3 +302,11 @@ details.pg p{margin:2px 0 6px;font-size:13px;color:var(--tx2);line-height:1.5}
 .mchip b{font-size:17px;color:var(--tx);font-weight:600}
 .mchip b small{font-size:11px;color:var(--tx3);font-weight:500}
 .tbl tr[data-a]:hover td{background:var(--card2)}
+
+/* ---------- ajuste diario ---------- */
+.daycard{border-color:var(--line2)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{font-size:12px;font-weight:500;color:var(--tx2);background:var(--card2);border-radius:6px;padding:3px 8px}
+.steps span.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.daycard .gd-l li{color:var(--tx2)}
+.daycard .gd-l li:first-child{color:var(--tx)}

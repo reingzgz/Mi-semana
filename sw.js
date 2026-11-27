@@ -5,11 +5,11 @@
    detecta el cambio, descarga la nueva caché y la app muestra
    «Nueva versión disponible · Actualizar».
    ===================================================================== */
-const VERSION='mi-semana-v2.2.0';
+const VERSION='mi-semana-v2.3.0';
 const ASSETS=[
   './','./index.html','./manifest.json','./css/styles.css',
   './js/store.js','./js/core.js','./js/planner.js','./js/training.js','./js/balance.js','./js/demo.js',
-  './js/ui.js','./js/views.js','./js/import.js','./js/sheets.js','./js/actions.js','./js/guide.js','./js/pwa.js','./js/main.js',
+  './js/ui.js','./js/views.js','./js/import.js','./js/sheets.js','./js/actions.js','./js/guide.js','./js/daily.js','./js/pwa.js','./js/main.js',
   './icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'
 ];
 

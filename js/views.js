@@ -6,12 +6,13 @@ function vHoy(){
   const wk=weekStart(TODAY),d=dow(TODAY);ensureWeek(wk);
   const bl=dayBlocks(wk,d),sl=nowSlot(),dd=S.daily[TODAY]||{};
   const cur=bl.find(b=>sl>=b.start&&sl<b.start+b.len);
-  const nxt=bl.filter(b=>b.start>sl&&b.cell.c!=='sueno').slice(0,3);
+  const nxt=bl.filter(b=>b.start>sl&&b.cell.c!=='sueno').slice(0,((S.daily[TODAY]||{}).checkin||{}).arrive?6:3);
   const rd=readiness(TODAY),adv=recoveryAdvice(TODAY),days=diffDays(TODAY,S.settings.goals.examDate);
   const ws=weekScore(wk);
   let h='';
   if(S.demo)h+=`<div class="demo"><span></span><span class="grow">Estás viendo <b>datos de ejemplo</b> (3 semanas de historial).</span><button class="btn sm" data-a="wipeDemo">Empezar de cero</button></div>`;
   h+=`<section class="hero"><div class="hero-d">${DAYS[d]}<b>${pd(TODAY).getUTCDate()} de ${MES[pd(TODAY).getUTCMonth()]}</b></div><div class="clock" id="clock">${hm(NOW.min)}</div></section>`;
+  h+=dayCard();
   // ahora
   if(!cur){const sleeping=sl<0||sl>=NS;
     h+=`<div class="now" style="--c:${col(sleeping?'sueno':'libre')}"><div class="now-k">Ahora</div><div class="now-t">${sleeping?'A dormir ':'Hueco libre'}</div><div class="now-s">${sleeping?'Mañana a las '+S.settings.schedule.wake+', a la misma hora de siempre.':'Nada planificado en esta franja.'}</div>${!sleeping?`<div class="acts"><button class="btn" data-a="openSlot" data-wk="${wk}" data-d="${d}" data-i="${sl}">Registrar lo que hago</button></div>`:''}</div>`}
@@ -265,6 +266,11 @@ function vAjustes(){
     <button class="btn block" data-a="regenWeek" style="margin-top:12px">Regenerar el plan de esta semana</button></details>`;
   h+=`<details class="card"><summary>Ponderación del balance</summary><div class="grid2">${GOAL_CATS.map(c=>`<div><label class="f">${CATS[c].n} (%)</label>${num('settings.weights.'+c,s.weights[c],1)}</div>`).join('')}</div>
     <p class="small ${wsum===100?'muted':''}" style="color:${wsum===100?'':'var(--warn)'}">Suma: ${wsum}%${wsum===100?'':' (se normaliza igualmente)'}. En las 2 semanas previas al examen, Estudio sube al 45 % restando a Investigación y Lectura.</p></details>`;
+  const dy=s.daily||{};
+  h+=`<details class="card"><summary>Día a día (reajuste)</summary><p class="small muted" style="margin-top:0">Valores por defecto del formulario «Ajustar mi día». Cada día puedes cambiarlos.</p>
+    <label class="f">Texto del recado de la tarde</label><input type="text" data-bind="settings.daily.pickupLabel" value="${esc(dy.pickupLabel||'')}">
+    <div class="grid2"><div><label class="f">Salgo normalmente a las</label><input type="time" data-bind="settings.daily.pickupStart" value="${dy.pickupStart||'19:30'}"></div><div><label class="f">Vuelvo a las</label><input type="time" data-bind="settings.daily.pickupEnd" value="${dy.pickupEnd||'20:30'}"></div></div>
+    ${chk('settings.daily.eatOnArrival',dy.eatOnArrival,'Reservar 30 min para comer y descansar al llegar (no se entrena justo después)')}</details>`;
   h+=`<details class="card"><summary>Medidas corporales</summary><label class="f">Frecuencia del recordatorio</label><div class="seg"><button class="${s.measureFreq!=="diaria"?"on":""}" data-a="setMeasureFreq" data-v="semanal">Semanal</button><button class="${s.measureFreq==="diaria"?"on":""}" data-a="setMeasureFreq" data-v="diaria">Diaria</button></div>${s.measureFreq!=="diaria"?`<label class="f">Día de medir</label><select data-bind="settings.measureDay" data-type="num">${DAYS.map((x,i)=>`<option value="${i}" ${+s.measureDay===i?"selected":""}>${x}</option>`).join("")}</select>`:""}<p class="tiny dim" style="margin:10px 0 0">Puedes registrar medidas cualquier día; la frecuencia solo decide cuándo te lo recuerda la pantalla Hoy. Todas las medidas son opcionales.</p></details>`;
   h+=`<details class="card"><summary>Suplementos</summary>${s.supplements.length?s.supplements.map(x=>`<div class="kv"><span>${esc(x.name)} <span class="dim small">· ${esc(x.moment||'')}</span></span><button class="btn sm ghost" data-a="delSupp" data-id="${x.id}" aria-label="Quitar">✕</button></div>`).join(''):'<p class="muted small">Lista vacía.</p>'}<button class="btn sm" data-a="suppSheet" style="margin-top:8px">Añadir suplemento</button></details>`;
   h+=`<details class="card"><summary>Material y entrenamiento</summary><div class="grid2">

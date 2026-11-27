@@ -92,6 +92,9 @@ function generatePlan(wk){
     const d=placeOn(days,bl,{c:'investigacion',s:'investigacion',t:'Investigación'+(S.settings.researchTopic?': '+S.settings.researchTopic:''),g:'inv'+b},g.researchH*60/nb,d=>({from:wake+1,to:Math.min(slp-2,t2s('22:00')),pref:workDay[d]?we+2:t2s('16:30')}));
     if(d<0)notes.push(`Recortado: Investigación ${fH(g.researchH*60/nb)}`);else used.push(d)}
   w.plan=P;w.notes=[...new Set(notes)];w.gen=Date.now();
+  // si hoy ya ajustaste tu día, se vuelve a aplicar sobre el plan nuevo
+  const ciT=(S.daily[TODAY]||{}).checkin;
+  if(typeof replanDay==='function'&&TODAY>=wk&&TODAY<addDays(wk,7)&&ciT&&ciT.arrive){ciT.base=null;replanDay(TODAY)}
   return w.notes;
 }
 function ensureWeek(wk){if(!(S.weeks[wk]&&S.weeks[wk].gen)&&wk===weekStart(TODAY)){generatePlan(wk);save()}}
