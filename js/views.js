@@ -93,6 +93,7 @@ function vSemana(){
   if(ui.mode==='dia'){
     h+=`<div class="daychips">${DS.map((x,d)=>{const k=addDays(wk,d);return`<button class="${d===ui.day?'on':''} ${k===TODAY?'today':''}" data-a="pickDay" data-d="${d}">${x}<b>${pd(k).getUTCDate()}</b></button>`}).join('')}</div>`;
     h+=`<div class="small muted" style="margin:0 2px 8px">${DAYS[ui.day]} ${fDate(addDays(wk,ui.day))} · desliza ← → para cambiar de día · mantén pulsado un bloque para arrastrarlo</div>`;
+    h+=`<button class="btn block" data-a="planNew" style="margin:0 0 12px">＋ Añadir plan · ${DAYS[ui.day]} ${fDate(addDays(wk,ui.day))}</button>`;
     h+=dayView(wk,ui.day);
   }else h+=weekGrid(wk);
   h+=`<div class="legend">${Object.keys(CATS).map(c=>`<span><i class="sw" style="background:${col(c)}"></i>${CATS[c].n}</span>`).join('')}</div>
@@ -267,6 +268,7 @@ function vAjustes(){
   h+=`<details class="card"><summary>Ponderación del balance</summary><div class="grid2">${GOAL_CATS.map(c=>`<div><label class="f">${CATS[c].n} (%)</label>${num('settings.weights.'+c,s.weights[c],1)}</div>`).join('')}</div>
     <p class="small ${wsum===100?'muted':''}" style="color:${wsum===100?'':'var(--warn)'}">Suma: ${wsum}%${wsum===100?'':' (se normaliza igualmente)'}. En las 2 semanas previas al examen, Estudio sube al 45 % restando a Investigación y Lectura.</p></details>`;
   const dy=s.daily||{};
+  h+=rulesCard();
   h+=`<details class="card"><summary>Día a día (reajuste)</summary><p class="small muted" style="margin-top:0">Valores por defecto del formulario «Ajustar mi día». Cada día puedes cambiarlos.</p>
     <label class="f">Texto del recado de la tarde</label><input type="text" data-bind="settings.daily.pickupLabel" value="${esc(dy.pickupLabel||'')}">
     <div class="grid2"><div><label class="f">Salgo normalmente a las</label><input type="time" data-bind="settings.daily.pickupStart" value="${dy.pickupStart||'19:30'}"></div><div><label class="f">Vuelvo a las</label><input type="time" data-bind="settings.daily.pickupEnd" value="${dy.pickupEnd||'20:30'}"></div></div>

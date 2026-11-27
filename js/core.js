@@ -97,7 +97,7 @@ const RULES='Calentamiento de 5 min · Descanso 2 min en los 2 primeros ejercici
 
 // ---------- estado ----------
 const SCHEMA=2;          // v1: localStorage (Fase 1) · v2: IndexedDB (Fase 2), misma forma de datos
-const APP_VERSION='2.3.0';
+const APP_VERSION='2.4.0';
 let S=null;
 function defaultState(){
   return{
@@ -117,7 +117,7 @@ function defaultState(){
       daily:{pickupLabel:'Ir a buscar a mi novia',pickupStart:'19:30',pickupEnd:'20:30',eatOnArrival:true}
     },
     routine:JSON.parse(JSON.stringify(ROUTINE)),
-    exState:{},weeks:{},blocks:[],daily:{},workouts:[],metrics:[],books:[],drafts:{},imports:[]
+    exState:{},weeks:{},blocks:[],daily:{},workouts:[],metrics:[],books:[],drafts:{},imports:[],templates:[],recurring:[]
   };
 }
 function migrate(s){

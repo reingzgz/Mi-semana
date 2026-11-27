@@ -23,7 +23,7 @@ function generatePlan(wk){
   const tryPut=(d,i,len,o,total)=>free(d,i,len)?(put(d,i,len,o,total),i):-1;
   const placeOn=(days,len,o,total,opts)=>{for(const d of days){const i=findRun(P,d,len,opts(d));if(i>=0){put(d,i,len,o,total);return d}}return -1};
   // 0 · bloques fijados por el usuario
-  if(old)for(let d=0;d<7;d++)for(let i=0;i<NS;i++){const c=old[d][i];if(c&&c.pin&&!c.fx)P[d][i]={...c}}
+  if(old)for(let d=0;d<7;d++)for(let i=0;i<NS;i++){const c=old[d][i];if(c&&c.pin&&!c.fx&&!c.rec)P[d][i]={...c}}
   // 1 · sueño (nunca se recorta)
   for(let d=0;d<7;d++){const a=uid(),b=uid();for(let i=0;i<NS;i++)if(i<wake||i>=slp)P[d][i]={c:'sueno',s:'sueno',t:'Sueño',fx:true,id:i<wake?a:b,m:30}}
   // 2 · bloqueos / compromisos
@@ -32,6 +32,8 @@ function generatePlan(wk){
     const a=b.allDay?wake:clamp(t2s(b.start),0,NS),z=b.allDay?slp:clamp(t2s(b.end),0,NS);
     for(let i=a;i<z;i++){const p=P[d][i];if(p&&p.pin&&!p.fx)notes.push(`Bloque fijado desplazado por "${b.name}": ${p.t}`);P[d][i]={c:'compromiso',s:'compromiso',t:b.name,fx:true,bid:b.id,id:b.id+'_'+d,m:30}}
   }}
+  // planes fijos semanales (Ajustes → Planes fijos)
+  if(typeof applyRecurring==="function")applyRecurring(P,wk,notes);
   const pinnedG=new Set();let pinStudy=0;
   for(let d=0;d<7;d++)for(let i=0;i<NS;i++){const c=P[d][i];if(c&&c.pin){if(c.g)pinnedG.add(c.g);if(c.c==='estudio')pinStudy+=c.m||30}}
   // 3 · trabajo
